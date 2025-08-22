@@ -20,3 +20,6 @@ services:
 
     App\Service\Connection\ConnectionInterface:
         alias: App\Service\Connection\PDOConnection
+
+    App\Domain\User\Gateway\UserGatewayInterface:
+        class: App\Infrastructure\User\Gateway\UserGateway

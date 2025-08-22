@@ -16,8 +16,8 @@ final class UserGateway implements UserGatewayInterface
 
     public function save(User $user): void
     {
-        $this->pdoConnection->insert('INSERT INTO users (username, email, password) VALUES (:username, :email, :password)', [
-            'username' => $user->username(),
+        $this->pdoConnection->insert('INSERT INTO users (login, email, password) VALUES (:login, :email, :password)', [
+            'login' => $user->login(),
             'email' => $user->email(),
             'password' => $user->password(),
         ]);

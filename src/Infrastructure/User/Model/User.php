@@ -7,15 +7,15 @@ namespace App\Infrastructure\User\Model;
 final class User
 {
     public function __construct(
-        private readonly string $username,
+        private readonly string $login,
         private readonly string $email,
         private readonly string $password,
     ){
     }
 
-    public function username(): string
+    public function login(): string
     {
-        return $this->username;
+        return $this->login;
     }
 
     public function email(): string

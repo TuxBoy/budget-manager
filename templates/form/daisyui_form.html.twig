@@ -1,0 +1,13 @@
+{% use "form_div_layout.html.twig" %}
+
+{% block form_row %}
+    <div class="{{ row_attr.class|default('form-control mb-4') }}">
+        {{ form_label(form, null, { label_attr: { class: (label_attr.class|default('label-text mb-1')) } }) }}
+        {{ form_widget(form, { attr: { class: (attr.class|default('input input-bordered w-full')) } }) }}
+        {% if not form.vars.valid %}
+            <p class="text-sm text-error mt-1">
+                {{ form_errors(form) }}
+            </p>
+        {% endif %}
+    </div>
+{% endblock %}

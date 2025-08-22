@@ -4,12 +4,21 @@ declare(strict_types=1);
 
 namespace App\Domain\User\Input;
 
-final readonly class CreateInput
+final class CreateInput
 {
-    public function __construct(
-        public string $username,
-        public string $email,
-        public string $password,
-    ) {
+    public ?string $login = null;
+
+    public ?string $email = null;
+
+    public ?string $password = null;
+
+    public static function create(string $login, string $email, string $password): self
+    {
+        $input = new self();
+        $input->login = $login;
+        $input->email = $email;
+        $input->password = $password;
+
+        return $input;
     }
 }
