@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tests\User\UseCase;
 
+use App\Domain\User\Hasher\HashUserPasswordInterface;
 use App\Domain\User\Input\CreateInput;
 use App\Domain\User\UseCase\Create;
 use App\Tests\User\InMemory\InMemoryUserGateway;
@@ -16,11 +17,23 @@ final class CreateTest extends TestCase
     protected function setUp(): void
     {
         $this->userGateway = new InMemoryUserGateway();
+
+        $this->hasher = new class implements HashUserPasswordInterface {
+            public function hash(string $plainPassword): string
+            {
+                return $plainPassword;
+            }
+
+            public function verify(string $hashedPassword, string $plainPassword): bool
+            {
+                return $hashedPassword === $plainPassword;
+            }
+        };
     }
 
     public function testSuccessful(): void
     {
-        $useCase = new Create(userGateway: $this->userGateway);
+        $useCase = new Create(userGateway: $this->userGateway, hashUserPassword: $this->hasher);
 
         $useCase(CreateInput::create('login', 'email@email.com', 'P@ssw0rd'));
 
@@ -33,7 +46,7 @@ final class CreateTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage($errorMessage);
 
-        $useCase = new Create(userGateway: $this->userGateway);
+        $useCase = new Create(userGateway: $this->userGateway, hashUserPassword: $this->hasher);
 
         $useCase(CreateInput::create($login, $email, $password));
     }

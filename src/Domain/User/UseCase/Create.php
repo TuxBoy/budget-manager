@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\User\UseCase;
 
 use App\Domain\User\Gateway\UserGatewayInterface;
+use App\Domain\User\Hasher\HashUserPasswordInterface;
 use App\Domain\User\Input\CreateInput;
 use App\Infrastructure\User\Model\User;
 use Assert\Assertion;
@@ -12,8 +13,10 @@ use Assert\AssertionFailedException;
 
 final readonly class Create
 {
-    public function __construct(private UserGatewayInterface $userGateway)
-    {
+    public function __construct(
+        private UserGatewayInterface $userGateway,
+        private HashUserPasswordInterface $hashUserPassword,
+    ) {
     }
 
     public function __invoke(CreateInput $input): void
@@ -21,7 +24,11 @@ final readonly class Create
         try {
             $this->validate($input);
 
-            $user = new User(login: $input->login, email: $input->email, password: $input->password);
+            $user = new User(
+                login: $input->login,
+                email: $input->email,
+                password: $this->hashUserPassword->hash($input->password),
+            );
 
             $this->userGateway->save($user);
         } catch (AssertionFailedException $exception) {
