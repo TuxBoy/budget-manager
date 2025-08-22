@@ -1,0 +1,4 @@
+services:
+    test.App\Service\Connection\ConnectionInterface:
+        alias: App\Service\Connection\PDOConnection
+        public: true
