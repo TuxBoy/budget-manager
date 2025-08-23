@@ -4,38 +4,18 @@ declare(strict_types=1);
 
 namespace App\Tests\User;
 
-use App\Service\Connection\ConnectionInterface;
 use PDO;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Bundle\FrameworkBundle\KernelBrowser;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Response;
 
-final class UserTest extends WebTestCase
+final class UserTest extends AbstractTestUser
 {
-    private KernelBrowser $client;
-    private \PDO $pdo;
-
-    protected function setUp(): void
-    {
-        $this->client = static::createClient();
-
-        $this->pdo = static::getContainer()->get('test.' . ConnectionInterface::class)->getConnection();
-
-        // Crée la table users en mémoire
-        $this->pdo->exec("DROP TABLE IF EXISTS users");
-        $this->pdo->exec("
-            CREATE TABLE users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                login TEXT NOT NULL,
-                email TEXT NOT NULL,
-                password TEXT NOT NULL
-            )
-        ");
-    }
-
     public function testCreateUserSuccessful(): void
     {
+        $user = $this->createTestUser();
+
+        $this->client->loginUser($user);
+
         $crawler = $this->client->request('GET', '/users');
 
         $this->assertResponseIsSuccessful();
@@ -64,6 +44,10 @@ final class UserTest extends WebTestCase
     #[DataProvider('invalidFormDataProvider')]
     public function testSubmitInvalidForm(string $email, string $login, string $password): void
     {
+        $user = $this->createTestUser();
+
+        $this->client->loginUser($user);
+
         $crawler = $this->client->request('GET', '/users');
 
         $this->assertResponseIsSuccessful();

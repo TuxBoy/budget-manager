@@ -27,4 +27,19 @@ final class PDOConnection implements ConnectionInterface
 
         return $statement->execute($data);
     }
+
+    public function query(string $query, array $data = []): array
+    {
+        $statement = $this->pdo->prepare($query);
+
+        $statement->execute($data);
+
+        $result = $statement->fetch(PDO::FETCH_ASSOC);
+
+        if (!$result) {
+            throw new \RuntimeException('No result found');
+        }
+
+        return $result;
+    }
 }

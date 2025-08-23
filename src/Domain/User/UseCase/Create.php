@@ -7,7 +7,7 @@ namespace App\Domain\User\UseCase;
 use App\Domain\User\Gateway\UserGatewayInterface;
 use App\Domain\User\Hasher\HashUserPasswordInterface;
 use App\Domain\User\Input\CreateInput;
-use App\Infrastructure\User\Model\User;
+use App\Domain\User\Model\User;
 use Assert\Assertion;
 use Assert\AssertionFailedException;
 
