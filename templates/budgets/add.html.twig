@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="max-w-3xl mx-auto mt-10">
+        {% for label, messages in app.flashes %}
+            <div class="alert alert-success mb-4">
+                {{ messages|join(', ') }}
+            </div>
+        {% endfor %}
+
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                <h2 class="card-title">Ajouter mon budget</h2>
+
+                {{ form_start(form) }}
+
+                <div class="mb-4">
+                    {{ form_row(form.baseSalary) }}
+                </div>
+                <div class="mb-4">
+                    {{ form_row(form.paymentAt) }}
+                </div>
+
+                <h3 class="text-lg font-bold mb-2">Dépenses</h3>
+                <button type="button" class="btn btn-secondary btn-sm mt-2 btn-add" data-collection="#expenses">Ajouter un dépense</button>
+                <div
+                    id="expenses"
+                    data-prototype="{{ include("budgets/_expense.html.twig", {form: form.expenses.vars.prototype})|e("html_attr") }}"
+                    class="space-y-2"
+                    data-index="{{ form.expenses|length > 0 ? form.expenses|last.vars.name + 1 : 0 }}"
+                >
+                    {% for expense in form.expenses %}
+                        {{ include("budgets/_expense.html.twig", {form: expense}) }}
+                    {% endfor %}
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Créer</button>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
