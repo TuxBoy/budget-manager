@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controller\Budget;
 
 use App\Domain\Budget\Form\BudgetType;
+use App\Domain\Budget\Input\AddBudgetInput;
 use App\Domain\Budget\UseCase\AddBudget;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -19,9 +20,10 @@ final class AddBudgetController extends AbstractController
         $user = $this->getUser();
 
         if ($form->isSubmitted() && $form->isValid()) {
+            /** @var AddBudgetInput $addBudgetInput */
             $addBudgetInput = $form->getData();
 
-            dd($addBudgetInput, $user);
+
             $useCase($addBudgetInput);
             $this->addFlash('success', 'Budget créé avec succès ✅');
 

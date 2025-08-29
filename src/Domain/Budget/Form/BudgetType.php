@@ -4,10 +4,8 @@ declare(strict_types=1);
 namespace App\Domain\Budget\Form;
 
 use App\Domain\Budget\Input\AddBudgetInput;
-use App\Domain\User\Input\CreateInput;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
-use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
